@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Karthiga 🌻</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1c130a;
+            color: #fff;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Overlay Screens Styling */
+        .overlay-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #100b06;
+            color: #ffd700;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        #passInput {
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #ffd700;
+            text-align: center;
+            font-size: 18px;
+            background: #1c130a;
+            color: #fff;
+            outline: none;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .action-btn:hover {
+            background: #e6c200;
+            transform: scale(1.05);
+        }
+
+        /* Countdown Display */
+        #countdown-number {
+            font-size: 80px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700;
+            animation: pulse 0.8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* Main Page Layout */
+        .header-title {
+            text-align: center;
+            color: #ffd700;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            padding: 0 15px;
+            max-width: 500px;
+        }
+
+        .sunflower-container {
+            position: relative;
+            cursor: pointer;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 25px;
+        }
+
+        .sunflower-head {
+            position: absolute;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #5c3a21 0%, #3a2211 100%);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            z-index: 5;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #8b5a2b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(to top, #ffcc00, #ffae00);
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            top: 50%;
+            left: 50%;
+            margin-left: -20px;
+            margin-top: -100px;
+            transform-origin: bottom center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid #e69d00;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .petal.revealed {
+            background: linear-gradient(to top, #ffffff, #fff3b0);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        /* Music Player Box Styling */
+        .player-container {
+            width: 90%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            border: 2px solid #ffd700;
+            background: #000;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .song-title-display {
+            color: #ffd700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Password Lock Screen -->
+    <div id="password-screen" class="overlay-screen">
+        <div class="welcome-title">Hello Karthiga 🌻</div>
+        <p style="color:#d4af37; margin-top:5px;">Enter password to unlock:</p>
+        <input type="password" id="passInput" placeholder="Password">
+        <button class="action-btn" onclick="checkPass()">Unlock 🌻</button>
+        <p id="error-msg" style="color:#ff6b6b; margin-top:12px; display:none;">Password thappu Karthiga! Correct-a type pannu 😉</p>
+    </div>
+
+    <!-- 2. Ready Prompt Screen -->
+    <div id="ready-screen" class="overlay-screen" style="display: none;">
+        <div class="welcome-title">Songs kaetkalaama? 🎧</div>
+        <p style="color:#fff9e6; font-size: 16px; margin-top:10px;">Headphones / Earphones thayaaraa vechiko!</p>
+        <button class="action-btn" onclick="startCountdown()">Ready 🎧</button>
+    </div>
+
+    <!-- 3. Countdown Screen -->
+    <div id="countdown-screen" class="overlay-screen" style="display: none;">
+        <p style="color:#d4af37; font-size: 18px; margin-bottom: 10px;">Get Ready Karthiga! ✨</p>
+        <div id="countdown-number">3</div>
+    </div>
+
+    <!-- 4. Main Page Content -->
+    <div class="header-title">
+        <span style="font-size: 15px; color: #fff9e6;">Tap each petal to play a special song dedicated for you! 🌻🎶</span>
+    </div>
+
+    <div class="sunflower-container" id="sunflower">
+        <div class="sunflower-head">🎵</div>
+    </div>
+
+    <div class="player-container">
+        <div class="song-title-display" id="song-name">🌻 Click a petal above to play Music!</div>
+        <div id="music-player">
+            <p style="color: #888; font-size: 12px; margin: 20px 0;">Select any petal to play the track...</p>
+        </div>
+    </div>
+
+    <script>
+        // Password Check
+        function checkPass() {
+            const input = document.getElementById('passInput').value;
+            if(input === "03042006") {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('ready-screen').style.display = 'flex';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // Countdown Function (3, 2, 1)
+        function startCountdown() {
+            document.getElementById('ready-screen').style.display = 'none';
+            document.getElementById('countdown-screen').style.display = 'flex';
+            
+            let count = 3;
+            const countNum = document.getElementById('countdown-number');
+            
+            const timer = setInterval(() => {
+                count--;
+                if(count > 0) {
+                    countNum.innerText = count;
+                } else {
+                    clearInterval(timer);
+                    document.getElementById('countdown-screen').style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        const sunflower = document.getElementById('sunflower');
+        const songName = document.getElementById('song-name');
+        const musicPlayer = document.getElementById('music-player');
+
+        // Spotify 10 Tracks Mapping
+        const spotifyTrackIDs = [
+            "6i7yufCLNmxfPOoKKSNJM6", 
+            "4JlJjVYYOnr7haVzZ70BT9", 
+            "3qDk11NBCkaAuUS0PAAAuM", 
+            "1cdLVmeny9UUT64CkiyL1B", 
+            "42ON67EVCaJpihkP2U38n7", 
+            "5jjFxDCtEisQQ8rkb3Fd6s", 
+            "1W8MIxJT69pJTJpAbmIBGM", 
+            "18UAqP2zVqGCKVVwafjD4m", 
+            "26a2wJTHvT6XWY684fEoY5", 
+            "2MwCoo4GeXpi8soWn9EiPo"  
+        ];
+
+        // Generate 10 Petals
+        for (let i = 0; i < 10; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const angle = i * 36;
+            petal.style.transform = `rotate(${angle}deg)`;
+            
+            petal.addEventListener('click', () => {
+                document.querySelectorAll('.petal').forEach(p => p.classList.remove('revealed'));
+                petal.classList.add('revealed');
+
+                songName.innerText = `Petal ${i+1}: Special Track for Karthiga 🎶`;
+
+                const trackId = spotifyTrackIDs[i];
+                musicPlayer.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+            });
+            sunflower.appendChild(petal);
+        }
+    </script>
+
+</body>
+</html>
